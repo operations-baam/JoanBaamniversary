@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy 5 Years, Joan! 🎉 · baam</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700;800&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg: #0D0D0D; --bg2: #141414; --bg3: #1A1A1A;
+    --accent: #7B5CFA; --accent2: #A48BFF; --gold: #F5C518;
+    --text: #F5F5F0; --muted: #888; --border: rgba(255,255,255,0.08);
+  }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; overflow-x: hidden; }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1rem 2.5rem;
+    background: rgba(13,13,13,0.88); backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo { font-family: 'Space Grotesk', sans-serif; font-weight: 800; font-size: 1.1rem; letter-spacing: -0.02em; color: var(--accent2); }
+  .nav-links { display: flex; gap: 1.5rem; list-style: none; }
+  .nav-links a { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.09em; color: var(--muted); text-decoration: none; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--text); }
+
+  /* HERO */
+  #hero {
+    min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center; padding: 7rem 2rem 5rem; position: relative; overflow: hidden;
+  }
+  .hero-bg-grid {
+    position: absolute; inset: 0;
+    background-image: linear-gradient(var(--border) 1px, transparent 1px), linear-gradient(90deg, var(--border) 1px, transparent 1px);
+    background-size: 60px 60px; opacity: 0.45;
+  }
+  .hero-glow {
+    position: absolute; width: 700px; height: 700px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(123,92,250,0.12) 0%, transparent 70%);
+    top: 50%; left: 50%; transform: translate(-50%,-50%); pointer-events: none;
+  }
+  .badge {
+    display: inline-flex; align-items: center; gap: 7px;
+    background: rgba(123,92,250,0.14); border: 1px solid rgba(123,92,250,0.3);
+    border-radius: 100px; padding: 6px 18px;
+    font-size: 0.75rem; font-weight: 500; color: var(--accent2); letter-spacing: 0.04em;
+    margin-bottom: 1.75rem; position: relative;
+  }
+  .badge-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent2); animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.4;transform:scale(0.75)} }
+
+  h1 { font-family: 'Space Grotesk', sans-serif; font-weight: 800; font-size: clamp(3rem, 8vw, 6.5rem); line-height: 1.04; letter-spacing: -0.03em; position: relative; }
+  h1 span { color: var(--accent2); }
+
+  .counter-block { margin: 2.75rem 0; }
+  .counter-number { font-family: 'Space Grotesk', sans-serif; font-weight: 800; font-size: clamp(4.5rem, 14vw, 9.5rem); letter-spacing: -0.04em; color: var(--gold); line-height: 1; display: block; }
+  .counter-label { font-size: 0.88rem; color: var(--muted); letter-spacing: 0.12em; text-transform: uppercase; margin-top: 0.6rem; }
+
+  .hero-tagline { font-size: 1.1rem; color: var(--muted); max-width: 500px; margin: 0 auto 2.75rem; }
+  .scroll-cta {
+    display: inline-flex; align-items: center; gap: 8px;
+    border: 1px solid var(--border); border-radius: 100px; padding: 10px 24px;
+    font-size: 0.8rem; letter-spacing: 0.06em; color: var(--muted); cursor: pointer; text-decoration: none; transition: all 0.2s;
+  }
+  .scroll-cta:hover { border-color: rgba(255,255,255,0.2); color: var(--text); }
+  .scroll-cta svg { width: 14px; height: 14px; animation: bounce 1.6s infinite; }
+  @keyframes bounce { 0%,100%{transform:translateY(0)} 50%{transform:translateY(5px)} }
+
+  /* LAYOUT */
+  .section-wrap { padding: 5.5rem 2rem; max-width: 960px; margin: 0 auto; }
+  .section-eyebrow { font-size: 0.7rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent2); font-weight: 500; margin-bottom: 0.9rem; }
+  .section-title { font-family: 'Space Grotesk', sans-serif; font-weight: 800; font-size: clamp(1.8rem, 4vw, 2.6rem); letter-spacing: -0.03em; margin-bottom: 3rem; }
+  .divider { width: 100%; height: 1px; background: linear-gradient(to right, transparent, var(--border), transparent); max-width: 960px; margin: 0 auto; }
+
+  /* TIMELINE */
+  .timeline { position: relative; padding-left: 2.25rem; }
+  .timeline::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 1px; background: linear-gradient(to bottom, var(--accent), transparent); }
+  .timeline-item { position: relative; margin-bottom: 2.5rem; }
+  .timeline-item::before {
+    content: ''; position: absolute; left: -2.6rem; top: 6px;
+    width: 10px; height: 10px; border-radius: 50%;
+    background: var(--accent); border: 2px solid var(--bg); box-shadow: 0 0 0 3px rgba(123,92,250,0.2);
+  }
+  .timeline-year { font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent2); font-weight: 500; margin-bottom: 7px; }
+  .timeline-card { background: var(--bg2); border: 1px solid var(--border); border-radius: 12px; padding: 1.25rem 1.6rem; transition: border-color 0.2s; }
+  .timeline-card:hover { border-color: rgba(123,92,250,0.3); }
+  .timeline-card h3 { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 1rem; margin-bottom: 6px; }
+  .timeline-card p { font-size: 0.875rem; color: var(--muted); }
+  .timeline-card.highlight { border-color: rgba(123,92,250,0.35); }
+
+  /* MESSAGES */
+  .messages-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(285px, 1fr)); gap: 1rem; }
+  .message-card {
+    background: var(--bg2); border: 1px solid var(--border); border-radius: 14px; padding: 1.5rem;
+    position: relative; overflow: hidden; transition: transform 0.2s, border-color 0.2s;
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .message-card:hover { transform: translateY(-3px); border-color: rgba(123,92,250,0.3); }
+  .message-card::before {
+    content: '"'; position: absolute; top: -14px; right: 14px;
+    font-size: 6.5rem; font-weight: 800; color: rgba(123,92,250,0.06);
+    font-family: 'Space Grotesk', sans-serif; line-height: 1;
+  }
+  .message-text { font-size: 0.875rem; color: #ccc; margin-bottom: 1.25rem; line-height: 1.68; white-space: pre-line; }
+  .message-author { display: flex; align-items: center; gap: 10px; }
+  .avatar { width: 34px; height: 34px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.7rem; font-weight: 700; color: white; font-family: 'Space Grotesk', sans-serif; flex-shrink: 0; }
+  .author-name { font-size: 0.82rem; font-weight: 600; }
+  .author-role { font-size: 0.72rem; color: var(--muted); }
+
+  /* VIDEOS */
+  .videos-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1rem; }
+  .video-card {
+    background: var(--bg2); border: 1px solid var(--border); border-radius: 14px; padding: 1.75rem;
+    display: flex; flex-direction: column; gap: 1.1rem;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .video-card:hover { border-color: rgba(123,92,250,0.3); transform: translateY(-3px); }
+  .video-card-top { display: flex; align-items: center; gap: 1rem; }
+  .play-btn {
+    width: 54px; height: 54px; border-radius: 50%;
+    background: var(--accent); display: flex; align-items: center; justify-content: center;
+    cursor: pointer; transition: all 0.2s; border: none; outline: none; text-decoration: none; flex-shrink: 0;
+  }
+  .play-btn:hover { background: var(--accent2); transform: scale(1.07); }
+  .play-btn svg { width: 20px; height: 20px; fill: white; margin-left: 3px; }
+  .video-sender { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 1rem; margin-bottom: 4px; }
+  .video-platform { display: inline-block; font-size: 0.62rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent2); background: rgba(123,92,250,0.1); border-radius: 100px; padding: 2px 9px; }
+  .video-desc { font-size: 0.85rem; color: var(--muted); line-height: 1.55; }
+
+  /* PHOTOS */
+  .photos-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .photo-card { border-radius: 10px; overflow: hidden; background: var(--bg3); border: 1px solid var(--border); position: relative; aspect-ratio: 1; }
+  .photo-card:first-child { grid-column: span 2; grid-row: span 2; aspect-ratio: auto; }
+  .photo-card img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.35s; }
+  .photo-card:hover img { transform: scale(1.04); }
+  .photo-caption { position: absolute; bottom: 0; left: 0; right: 0; padding: 10px 14px; background: linear-gradient(transparent, rgba(0,0,0,0.72)); font-size: 0.75rem; color: #ddd; }
+  .photo-placeholder { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; min-height: 120px; }
+  .photo-placeholder span { font-size: 0.72rem; color: var(--muted); text-align: center; padding: 1rem; line-height: 1.5; }
+
+  /* FOOTER */
+  footer { text-align: center; padding: 5rem 2rem 3.5rem; border-top: 1px solid var(--border); }
+  .footer-emoji { font-size: 3.5rem; margin-bottom: 1rem; display: block; }
+  .footer-title { font-family: 'Space Grotesk', sans-serif; font-weight: 800; font-size: clamp(1.5rem, 4vw, 2.1rem); letter-spacing: -0.02em; margin-bottom: 0.6rem; }
+  .footer-sub { font-size: 0.875rem; color: var(--muted); }
+
+  /* FADE */
+  .fade-in { opacity: 0; transform: translateY(28px); transition: opacity 0.65s ease, transform 0.65s ease; }
+  .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+  @media (max-width: 600px) {
+    .nav-links { display: none; }
+    .messages-grid { grid-template-columns: 1fr; }
+    .photos-grid { grid-template-columns: 1fr 1fr; }
+    .photo-card:first-child { grid-column: span 2; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">baam ✦</div>
+  <ul class="nav-links">
+    <li><a href="#timeline">Timeline</a></li>
+    <li><a href="#messages">Messages</a></li>
+    <li><a href="#videos">Videos</a></li>
+    <li><a href="#photos">Photos</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg-grid"></div>
+  <div class="hero-glow"></div>
+  <div class="badge"><span class="badge-dot"></span>5 Years at baam ✦ A special celebration</div>
+  <h1>Happy<br><span>5 Years,</span><br>Joan! 🎉</h1>
+  <div class="counter-block">
+    <span class="counter-number" id="counter">0</span>
+    <p class="counter-label">days making baam better</p>
+  </div>
+  <p class="hero-tagline">Five years of ideas, energy, and making everything work better.</p>
+  <a href="#timeline" class="scroll-cta">
+    See the journey
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+  </a>
+</section>
+
+<div class="divider"></div>
+
+<!-- TIMELINE -->
+<section id="timeline">
+  <div class="section-wrap fade-in">
+    <p class="section-eyebrow">Day 1 to today</p>
+    <h2 class="section-title">The journey</h2>
+    <div class="timeline">
+      <div class="timeline-item">
+        <p class="timeline-year">2020 · Year 1</p>
+        <div class="timeline-card">
+          <h3>First day at baam 🚀</h3>
+          <p>The first commit, the first "hey team", the first startup coffee.</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <p class="timeline-year">2021 · Year 2</p>
+        <div class="timeline-card">
+          <h3>Growing roots ⚡</h3>
+          <p>Building trust, owning processes, and becoming the person everyone counts on.</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <p class="timeline-year">2022 · Year 3</p>
+        <div class="timeline-card">
+          <h3>Level up 🎯</h3>
+          <p>More responsibility, more impact — and still showing up with that signature positive attitude.</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <p class="timeline-year">2023 · Year 4</p>
+        <div class="timeline-card">
+          <h3>Making things move 🔥</h3>
+          <p>The go-to person across teams. Fast, reliable, and always a step ahead.</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <p class="timeline-year">2024–2025 · Year 5</p>
+        <div class="timeline-card highlight">
+          <h3>Today! 🎂</h3>
+          <p>1,826 days later, here we are. And the best is still ahead.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- MESSAGES -->
+<section id="messages">
+  <div class="section-wrap fade-in">
+    <p class="section-eyebrow">From the team, with love</p>
+    <h2 class="section-title">What everyone wants you to know</h2>
+    <div class="messages-grid">
+
+      <div class="message-card">
+        <p class="message-text">I wanted to take a moment to personally recognize Joan and thank her for all the support she has provided over the years. I've been working with Joan since the very beginning of my journey at HL Pro Tools, and throughout that time she has consistently gone above and beyond to help not only me, but the entire team.
+
+Whether it's helping move things forward quickly, supporting urgent requests, or finding ways to make processes run smoother, Joan has always been incredibly responsive and reliable. If I had to describe it, I'd say she gets things done super fast and always with a positive attitude.
+
+Thank you, Joan, for all the hard work, dedication, and support you provide to us and the wider team. It truly does not go unnoticed, and I'm grateful for everything you've done throughout the years.
+
+Your impact has been significant, and it's been a pleasure working alongside you. 👏 Thank you for everything you do, Joan! 🎉</p>
+        <div class="message-author">
+          <div class="avatar" style="background:#1D9E75">DS</div>
+          <div><p class="author-name">Danial Sohaib</p><p class="author-role">Support Supervisor · baam</p></div>
+        </div>
+      </div>
+
+      <div class="message-card">
+        <p class="message-text">A massive shoutout to the superstar of HL Pro Tools — Joan! 🌟
+
+As a Product Team Lead, I cannot express enough gratitude for everything Joan does. She is incredibly proactive across every single field and task she touches, consistently doing a phenomenal job.
+
+Whenever our team has a question or an urgent task, Joan is there to help. I can honestly say there hasn't been a single time where an issue was brought to her and it didn't get resolved. On top of being an absolute powerhouse, she is just such a relatable and wonderful team member to work with.
+
+We are so incredibly lucky to have you on the team, Joan. Happy 5-year anniversary, and thank you for always keeping the Product Team — and all of HLPT — moving forward! 🙌🎉</p>
+        <div class="message-author">
+          <div class="avatar" style="background:#1D9E75">AS</div>
+          <div><p class="author-name">Ahmad Sufyan</p><p class="author-role">Product Team Lead · baam</p></div>
+        </div>
+      </div>
+
+      <div class="message-card">
+        <p class="message-text">Joan, happy 5-year anniversary!! 🎉
+
+I've had the opportunity to work closely with you over the years, and you've always been kind, supportive, and fully dedicated to everything you do. Thank you for all your hard work and for always showing up with such a positive, green attitude!
+
+Congratulations on this incredible milestone, and thank you for everything you do! 💚</p>
+        <div class="message-author">
+          <div class="avatar" style="background:#F5C518;color:#0D0D0D">GG</div>
+          <div><p class="author-name">Gaby Guerra</p><p class="author-role">BOB Supervisor · baam</p></div>
+        </div>
+      </div>
+
+      <div class="message-card">
+        <p class="message-text">Joan, congratulations on your 5-year anniversary! 🎉
+
+I just wanted to take a moment to recognize all the amazing work you do behind the scenes. A lot of what you contribute isn't always visible to everyone, but your impact is felt across so many projects and teams.
+
+I've really enjoyed working with you over the years. While you definitely keep me busy sometimes 😄, I genuinely appreciate every opportunity we get to collaborate. I've learned a lot from your work ethic, dedication, and the way you approach challenges with such consistency and professionalism.
+
+Thank you for everything you do and for being such a great partner to work with. You've earned it, and I'm looking forward to many more successful projects together!</p>
+        <div class="message-author">
+          <div class="avatar" style="background:#F5C518;color:#0D0D0D">DG</div>
+          <div><p class="author-name">Diana Guerrero</p><p class="author-role">OPS Admin Team Lead · baam</p></div>
+        </div>
+      </div>
+
+      <div class="message-card" style="border-color:rgba(245,197,24,0.28)">
+        <p class="message-text">Joan 🔥 — thank you so much for all you do and for your continued dedication and service to the team and our guests!</p>
+        <div class="message-author">
+          <div class="avatar" style="background:#F5C518;color:#0D0D0D">PS</div>
+          <div><p class="author-name">Phil Short</p><p class="author-role">Director of Fulfillment · baam</p></div>
+        </div>
+      </div>
+
+      <div class="message-card">
+        <p class="message-text">Happy 5-Year Work Anniversary!
+
+Congratulations on reaching such an amazing milestone. I still remember the first few months after I joined when we worked together, and I truly appreciated your support and guidance. You were always approachable, helpful, and willing to share your knowledge, which made a big difference for me as a new team member.
+
+Thank you for being such a wonderful colleague. Wishing you continued success, happiness, and many more years of achievements ahead!</p>
+        <div class="message-author">
+          <div class="avatar" style="background:#378ADD">SF</div>
+          <div><p class="author-name">Sameen Fatima</p><p class="author-role">Admin Assistant · baam</p></div>
+        </div>
+      </div>
+
+      <div class="message-card">
+        <p class="message-text">Hey Joan!
+
+I've worked with you in different teams and on different roles throughout my time at HLPT, and I have been amazed right from the start!
+
+You never broke a sweat. Always helpful, always polite.
+
+Wishing you all the success and more growth!</p>
+        <div class="message-author">
+          <div class="avatar" style="background:#378ADD">FI</div>
+          <div><p class="author-name">Fatima Idrees</p><p class="author-role">GEX Supervisor · baam</p></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- VIDEOS -->
+<section id="videos">
+  <div class="section-wrap fade-in">
+    <p class="section-eyebrow">Special messages</p>
+    <h2 class="section-title">Video wishes for Joan</h2>
+    <div class="videos-grid">
+
+      <div class="video-card">
+        <div class="video-card-top">
+          <a class="play-btn" href="https://drive.google.com/file/d/1YxUtndORn4b44eoA5r7bEZX8ams2qY6H/view?usp=sharing" target="_blank" rel="noopener" aria-label="Watch video from Talha S">
+            <svg viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+          </a>
+          <div>
+            <div class="video-sender">Talha S</div>
+            <span class="video-platform">Google Drive</span>
+          </div>
+        </div>
+        <p class="video-desc">You play a significant role in managing chaos and helping things make sense within the company.</p>
+      </div>
+
+      <div class="video-card">
+        <div class="video-card-top">
+          <a class="play-btn" href="https://www.youtube.com/watch?v=1quAefsRMro" target="_blank" rel="noopener" aria-label="Watch video from Admin Team">
+            <svg viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+          </a>
+          <div>
+            <div class="video-sender">Admin Team</div>
+            <span class="video-platform">YouTube</span>
+          </div>
+        </div>
+        <p class="video-desc">Happy Baamiversary!!</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- PHOTOS -->
+<section id="photos">
+  <div class="section-wrap fade-in">
+    <p class="section-eyebrow">5 years in pictures</p>
+    <h2 class="section-title">The moments</h2>
+    <div class="photos-grid">
+      <div class="photo-card">
+        <img src="https://drive.google.com/thumbnail?id=1Q4CM0mAqHYxQg4xiVjs9yrqUkLcRc0mo&sz=w1200" alt="Celebration by Michelle N" loading="lazy" />
+        <div class="photo-caption">Celebration by Michelle N</div>
+      </div>
+      <div class="photo-card" style="border-style:dashed;border-color:rgba(255,255,255,0.09)">
+        <div class="photo-placeholder"><span>More photos<br>coming soon ✦</span></div>
+      </div>
+      <div class="photo-card" style="border-style:dashed;border-color:rgba(255,255,255,0.09)">
+        <div class="photo-placeholder"><span>More photos<br>coming soon ✦</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span class="footer-emoji">🎂</span>
+  <h2 class="footer-title">Here's to what comes next</h2>
+  <p class="footer-sub">5 years down. The best is still ahead. ✦ baam team</p>
+</footer>
+
+<script>
+  // Animated counter
+  const target = 1826;
+  const el = document.getElementById('counter');
+  let startTs = null;
+  const duration = 2200;
+  function easeOut(t) { return 1 - Math.pow(1 - t, 3); }
+  function animateCounter(ts) {
+    if (!startTs) startTs = ts;
+    const p = Math.min((ts - startTs) / duration, 1);
+    el.textContent = Math.round(easeOut(p) * target).toLocaleString('en-US');
+    if (p < 1) requestAnimationFrame(animateCounter);
+    else el.textContent = target.toLocaleString('en-US');
+  }
+  window.addEventListener('load', () => setTimeout(() => requestAnimationFrame(animateCounter), 300));
+
+  // Scroll fade-in
+  const observer = new IntersectionObserver(
+    entries => entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); }),
+    { threshold: 0.07 }
+  );
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
